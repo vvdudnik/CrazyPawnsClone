@@ -8,7 +8,7 @@ namespace App.Infrastructure.States
     {
         private readonly IStateMachine _stateMachine;
         private const string ActionSceneName = "scene_action";
-        private const string InnerSceneName = "hand_mode_scene";
+        private const string InnerSceneName = "pawn_scene";
 
         public LobbyLoopState(IStateMachine stateMachine)
         {
@@ -21,7 +21,7 @@ namespace App.Infrastructure.States
 
         public void Enter()
         {
-            //MoveToDefaultActionScene();
+            MoveToDefaultActionScene();
         }
 
         private void MoveToDefaultActionScene()
