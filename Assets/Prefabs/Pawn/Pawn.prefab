@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 3822121263811634697}
   - component: {fileID: 1943715399338178067}
   - component: {fileID: 3840827511942012006}
+  - component: {fileID: 7145493134921878817}
   m_Layer: 0
   m_Name: SphereSocket 01
   m_TagString: Untagged
@@ -60,6 +61,9 @@ MeshRenderer:
   m_ReflectionProbeUsage: 1
   m_RayTracingMode: 2
   m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -118,6 +122,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 67e20b49f1b1349b79b1d3a77f037666, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &7145493134921878817
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1822488028157087553}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4b7a579cc20c4d85b3aff7359f3ff652, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Owner: {fileID: 7453635711360217257}
+  Manager: {fileID: 0}
 --- !u!1 &4336407271673045507
 GameObject:
   m_ObjectHideFlags: 0
@@ -128,6 +146,8 @@ GameObject:
   m_Component:
   - component: {fileID: 7607398093294646273}
   - component: {fileID: 3122819507672773018}
+  - component: {fileID: 7453635711360217257}
+  - component: {fileID: 6513539334175776977}
   m_Layer: 0
   m_Name: Pawn
   m_TagString: Untagged
@@ -162,11 +182,45 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4336407271673045507}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 686ad004d5bb64fceab6029676c964ff, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &7453635711360217257
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4336407271673045507}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1fbce03853c746a8886c9f15078948b3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  BodyRenderer: {fileID: 8039290623323058629}
+  ConnectorRenderers:
+  - {fileID: 3822121263811634697}
+  - {fileID: 2667045952127566873}
+  - {fileID: 5554702584534788149}
+  - {fileID: 5589964279256305542}
+  _bodyMats: []
+  _connectorMats: []
+--- !u!114 &6513539334175776977
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4336407271673045507}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 503188fdd47c4e0e9bb5b9f7db5462e7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Settings: {fileID: 11400000, guid: c3b00c709b1f94f22a212add39c80449, type: 2}
+  Board: {fileID: 0}
 --- !u!1 &6572458348302323540
 GameObject:
   m_ObjectHideFlags: 0
@@ -226,6 +280,9 @@ MeshRenderer:
   m_ReflectionProbeUsage: 1
   m_RayTracingMode: 2
   m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -285,6 +342,7 @@ GameObject:
   - component: {fileID: 2667045952127566873}
   - component: {fileID: 1211455031588432381}
   - component: {fileID: 6685997259256018743}
+  - component: {fileID: 6441100271114106796}
   m_Layer: 0
   m_Name: SphereSocket 02
   m_TagString: Untagged
@@ -332,6 +390,9 @@ MeshRenderer:
   m_ReflectionProbeUsage: 1
   m_RayTracingMode: 2
   m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -390,6 +451,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 67e20b49f1b1349b79b1d3a77f037666, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &6441100271114106796
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6976845434568547336}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4b7a579cc20c4d85b3aff7359f3ff652, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Owner: {fileID: 7453635711360217257}
+  Manager: {fileID: 0}
 --- !u!1 &7758970563510421918
 GameObject:
   m_ObjectHideFlags: 0
@@ -403,6 +478,7 @@ GameObject:
   - component: {fileID: 5589964279256305542}
   - component: {fileID: 430658776270710120}
   - component: {fileID: 1573665014748631932}
+  - component: {fileID: 6509186086808214131}
   m_Layer: 0
   m_Name: SphereSocket 04
   m_TagString: Untagged
@@ -450,6 +526,9 @@ MeshRenderer:
   m_ReflectionProbeUsage: 1
   m_RayTracingMode: 2
   m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -508,6 +587,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 67e20b49f1b1349b79b1d3a77f037666, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &6509186086808214131
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7758970563510421918}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4b7a579cc20c4d85b3aff7359f3ff652, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Owner: {fileID: 7453635711360217257}
+  Manager: {fileID: 0}
 --- !u!1 &8974895304155393534
 GameObject:
   m_ObjectHideFlags: 0
@@ -521,6 +614,7 @@ GameObject:
   - component: {fileID: 5554702584534788149}
   - component: {fileID: 8464554459641446980}
   - component: {fileID: 594588265260032354}
+  - component: {fileID: 6541880367171815477}
   m_Layer: 0
   m_Name: SphereSocket 03
   m_TagString: Untagged
@@ -568,6 +662,9 @@ MeshRenderer:
   m_ReflectionProbeUsage: 1
   m_RayTracingMode: 2
   m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -626,3 +723,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 67e20b49f1b1349b79b1d3a77f037666, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &6541880367171815477
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8974895304155393534}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4b7a579cc20c4d85b3aff7359f3ff652, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Owner: {fileID: 7453635711360217257}
+  Manager: {fileID: 0}

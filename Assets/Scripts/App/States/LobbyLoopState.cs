@@ -21,7 +21,7 @@ namespace App.Infrastructure.States
 
         public void Enter()
         {
-            MoveToDefaultActionScene();
+            //MoveToDefaultActionScene();
         }
 
         private void MoveToDefaultActionScene()
