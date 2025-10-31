@@ -1,4 +1,5 @@
 ﻿using UnityEngine;
+using UnityEngine.Serialization;
 
 namespace App.Logic
 {
@@ -8,13 +9,13 @@ namespace App.Logic
         public Renderer[] ConnectorRenderers; // 4 шара по углам верхней грани
 
 
-        [HideInInspector] public Material[] _bodyMats;
+        [HideInInspector] public Material[] _bodyMaterials;
         [HideInInspector] public Material[] _connectorMats;
 
 
         void Awake()
         {
-            if (BodyRenderer) _bodyMats = BodyRenderer.sharedMaterials;
+            if (BodyRenderer) _bodyMaterials = BodyRenderer.sharedMaterials;
             if (ConnectorRenderers != null)
             {
                 _connectorMats = new Material[ConnectorRenderers.Length];
@@ -26,11 +27,31 @@ namespace App.Logic
 
         public void SetDeleteTint(Material deleteMat, bool enable)
         {
-            if (!BodyRenderer || deleteMat == null) return;
-            BodyRenderer.sharedMaterial = enable ? deleteMat : (_bodyMats != null && _bodyMats.Length > 0 ? _bodyMats[0] : BodyRenderer.sharedMaterial);
+            if (!BodyRenderer || deleteMat == null)
+            {
+                return;
+            }
+            
+            BodyRenderer.sharedMaterial = SelectColour(deleteMat, enable);
             if (ConnectorRenderers != null)
-                foreach (var r in ConnectorRenderers)
-                    if (r) r.sharedMaterial = enable ? deleteMat : r.sharedMaterial; // коннекторы окрашиваем вместе с телом
+            {
+                foreach (var connectorRenderer in ConnectorRenderers)
+                {
+                    if (connectorRenderer)
+                    {
+                        connectorRenderer.sharedMaterial = SelectColour(deleteMat, enable);
+                    }
+                }
+            }
+        }
+
+        private Material SelectColour(Material deleteMat, bool enable)
+        {
+            return enable
+                ? deleteMat
+                : (_bodyMaterials != null && _bodyMaterials.Length > 0
+                    ? _bodyMaterials[0]
+                    : BodyRenderer.sharedMaterial);
         }
     }
 }
