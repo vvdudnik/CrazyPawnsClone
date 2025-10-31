@@ -269,8 +269,8 @@ GameObject:
   - component: {fileID: 913010072}
   - component: {fileID: 913010071}
   - component: {fileID: 913010070}
-  m_Layer: 0
-  m_Name: Quad
+  m_Layer: 7
+  m_Name: Ground
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
