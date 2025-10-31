@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 1943715399338178067}
   - component: {fileID: 3840827511942012006}
   - component: {fileID: 7145493134921878817}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: SphereSocket 01
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -206,7 +206,7 @@ MonoBehaviour:
   - {fileID: 2667045952127566873}
   - {fileID: 5554702584534788149}
   - {fileID: 5589964279256305542}
-  _bodyMats: []
+  _bodyMaterials: []
   _connectorMats: []
 --- !u!114 &6513539334175776977
 MonoBehaviour:
@@ -221,7 +221,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   Settings: {fileID: 11400000, guid: c3b00c709b1f94f22a212add39c80449, type: 2}
-  Board: {fileID: 0}
 --- !u!65 &1791653438480135433
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -365,7 +364,7 @@ GameObject:
   - component: {fileID: 1211455031588432381}
   - component: {fileID: 6685997259256018743}
   - component: {fileID: 6441100271114106796}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: SphereSocket 02
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -501,7 +500,7 @@ GameObject:
   - component: {fileID: 430658776270710120}
   - component: {fileID: 1573665014748631932}
   - component: {fileID: 6509186086808214131}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: SphereSocket 04
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -637,7 +636,7 @@ GameObject:
   - component: {fileID: 8464554459641446980}
   - component: {fileID: 594588265260032354}
   - component: {fileID: 6541880367171815477}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: SphereSocket 03
   m_TagString: Untagged
   m_Icon: {fileID: 0}

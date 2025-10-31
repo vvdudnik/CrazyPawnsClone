@@ -27,7 +27,6 @@ namespace App.Logic
             for (int i = 0; i < Settings.InitialPawnCount; i++)
             {
                 Vector2 p = Random.insideUnitCircle * Settings.InitialZoneRadius;
-                //var pawnGO = Instantiate(PawnPrefab, new Vector3(p.x, 0f, p.y), Quaternion.identity);
                 _objectFactoryService.CreateInteractableObject(InteractableObjectsId.Pawn, behaviour =>
                 {
                     if (behaviour is Pawn pawnBehaviour)

@@ -7,33 +7,38 @@ namespace App.Logic
     public class ConnectionManager : MonoBehaviour
     {
         public CrazyPawnSettings Settings;
-        public Material LineMaterial; // Unlit/Color белый (1,1,1)
+        public Material LineMaterial;
+        public LayerMask connectorMask = ~0;
+        private PawnConnector _pending;
+        private readonly List<PawnConnector> _connectors = new();
 
-
-        private PawnConnector _pending; // коннектор, откуда стартовали
-        private readonly List<PawnConnector> _all = new();
-
-
-        void Start()
+        public void Register(PawnConnector connector)
         {
-            // собрать все существующие коннекторы в сцене
-            _all.Clear();
-            _all.AddRange(FindObjectsOfType<PawnConnector>());
-            foreach (var c in _all)
-                if (c)
-                    c.Manager = this;
-        }
-
-
-        public void Register(PawnConnector c)
-        {
-            if (!_all.Contains(c))
+            if (!_connectors.Contains(connector))
             {
-                _all.Add(c);
-                c.Manager = this;
+                _connectors.Add(connector);
+                connector.Manager = this;
             }
         }
 
+        void Update()
+        {
+            if (_pending == null)
+            {
+                return;
+            }
+
+            if (Input.GetMouseButtonUp(0))
+            {
+                var target = RaycastConnectorUnderMouse();
+                if (target && target != _pending)
+                {
+                    TryConnect(_pending, target);
+                }
+
+                ClearPending(); //!!!
+            }
+        }
 
         public void BeginOrCompleteConnection(PawnConnector c)
         {
@@ -44,11 +49,11 @@ namespace App.Logic
             }
             else
             {
+                Debug.LogError("!!! Try");
                 TryConnect(_pending, c);
                 ClearPending();
             }
         }
-
 
         public void DragFrom(PawnConnector c)
         {
@@ -59,54 +64,76 @@ namespace App.Logic
             }
         }
 
-
-        public void EndDrag(PawnConnector c)
+        private PawnConnector RaycastConnectorUnderMouse()
         {
-// завершение драга: если отпустили над другим валидным коннектором — соединим через OnMouseDown второго
-            ClearPending();
+            var ray = Camera.main.ScreenPointToRay(Input.mousePosition);
+            if (Physics.Raycast(ray, out var hit, 1000f, connectorMask))
+                return hit.collider.GetComponent<PawnConnector>();
+            return null;
         }
 
-
-        void TryConnect(PawnConnector a, PawnConnector b)
+        void TryConnect(PawnConnector beginConnector, PawnConnector endConnector)
         {
-            Debug.LogError("!!! try to connect");
-            if (a == null || b == null) return;
-            if (a == b) return; // один и тот же
-            if (a.Owner == b.Owner) return; // нельзя соединять коннекторы одной фигуры
+            if (beginConnector == null || endConnector == null)
+            {
+                return;
+            }
 
+            if (beginConnector == endConnector)
+            {
+                return;
+            }
+
+            if (beginConnector.Owner == endConnector.Owner)
+            {
+                return;
+            }
 
             var go = new GameObject("ConnectionLine");
             var line = go.AddComponent<ConnectionLine>();
-            line.Initialize(a.transform, b.transform, Settings.LineWidth, LineMaterial);
+            line.Initialize(beginConnector.transform, endConnector.transform, Settings.LineWidth, LineMaterial);
         }
 
-
-        void SetConnectorsHighlight(bool on, Pawn exceptOfOwner)
+        void SetConnectorsHighlight(bool turnOnColour, Pawn exceptOfOwner)
         {
-            if (!Settings || !Settings.ActiveConnectorMaterial) return;
-            foreach (var c in _all)
+            if (!Settings || !Settings.ActiveConnectorMaterial)
             {
-                if (!c || !c.Owner || c.Owner == exceptOfOwner) continue; // нельзя хайтлайтить свои
-                var r = c.GetComponent<Renderer>();
-                if (!r) continue;
-                if (on) r.sharedMaterial = Settings.ActiveConnectorMaterial;
+                return;
+            }
+
+            foreach (var connector in _connectors)
+            {
+                if (!connector || !connector.Owner || connector.Owner == exceptOfOwner)
+                {
+                    continue;
+                }
+
+                var connectorRenderer = connector.GetComponent<Renderer>();
+                if (!connectorRenderer)
+                {
+                    continue;
+                }
+
+                if (turnOnColour)
+                {
+                    connectorRenderer.sharedMaterial = Settings.ActiveConnectorMaterial;
+                }
                 else
                 {
-// восстановим материал из Pawn
-                    int idx = System.Array.IndexOf(c.Owner.ConnectorRenderers, r);
-                    if (idx >= 0 && idx < c.Owner._connectorMats.Length)
-                        r.sharedMaterial = c.Owner._connectorMats[idx];
+                    int idx = System.Array.IndexOf(connector.Owner.ConnectorRenderers, connectorRenderer);
+                    if (idx >= 0 && idx < connector.Owner._connectorMats.Length)
+                    {
+                        connectorRenderer.sharedMaterial = connector.Owner._connectorMats[idx];
+                    }
                 }
             }
         }
 
-
         void ClearPending()
         {
+            Debug.LogError("!!! clear");
             SetConnectorsHighlight(false, _pending ? _pending.Owner : null);
             _pending = null;
         }
     }
-    
-    
 }

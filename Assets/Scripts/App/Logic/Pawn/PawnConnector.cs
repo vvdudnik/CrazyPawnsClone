@@ -8,12 +8,17 @@ namespace App.Logic
         public ConnectionManager Manager;
 
 
-        void OnMouseDown() { Manager?.BeginOrCompleteConnection(this); }
+        void OnMouseDown()
+        {
+            Debug.LogError($"!!! OnMouseDown {this.GetHashCode()}");
+            Manager?.BeginOrCompleteConnection(this);
+        }
 
 
-        void OnMouseDrag() { Manager?.DragFrom(this); }
-
-
-        void OnMouseUp() { Manager?.EndDrag(this); }
+        void OnMouseDrag()
+        {
+            Manager?.DragFrom(this);
+        }
+        
     }    
 }

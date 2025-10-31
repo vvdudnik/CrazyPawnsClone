@@ -46,3 +46,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Settings: {fileID: 11400000, guid: c3b00c709b1f94f22a212add39c80449, type: 2}
   LineMaterial: {fileID: 2100000, guid: 21ed6b104c67b8d47a27e59f2c4b4e04, type: 2}
+  connectorMask:
+    serializedVersion: 2
+    m_Bits: 64
