@@ -1,5 +1,4 @@
 using System;
-using System.Collections;
 using App.Infrastructure.AssetManagement;
 using App.Infrastructure.Objects;
 using App.Infrastructure.Pool;
@@ -39,7 +38,6 @@ namespace App.Infrastructure.Factory
                 Debug.LogError($"asset factory :: add {typeof(ObjectBehaviour)} script to resource id = {_specification.ResourceId} and type = {_specification.ResourceType}");
                 return;
             }
-            
             poolObject.Create();
             completeCallback?.Invoke(poolObject);
         }
@@ -52,10 +50,6 @@ namespace App.Infrastructure.Factory
             ReleaseObject(poolObject);
         }
         
-        IEnumerator IObjectFactory.Initialize()
-        {
-            yield return null;
-        }
 
         private void ReleaseObject(ObjectBehaviour poolObject)
         {

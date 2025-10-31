@@ -48,18 +48,7 @@ namespace App.Logic
             {
                 mat.mainTexture = tex;
             }
-
-
-            // центрируем в (0,0,0)
             transform.position = Vector3.zero;
-        }
-
-
-        public bool IsInsideBoard(Vector3 worldPos)
-        {
-            int n = Mathf.Max(1, Settings.CheckerboardSize);
-            float half = n * Settings.CellSize * 0.5f;
-            return (worldPos.x >= -half && worldPos.x <= half && worldPos.z >= -half && worldPos.z <= half);
         }
     }
 }

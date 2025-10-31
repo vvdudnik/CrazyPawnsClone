@@ -1,4 +1,5 @@
-﻿using CrazyPawn;
+﻿using App.Levels.Factories;
+using CrazyPawn;
 using UnityEngine;
 
 namespace App.Logic
@@ -7,18 +8,21 @@ namespace App.Logic
     public class DraggablePawn : MonoBehaviour
     {
         public CrazyPawnSettings Settings;
-        public BoardGenerator Board; // можно не задавать, тогда границы считаются по Settings
-
         private Pawn _pawn;
         private bool _drag;
         private Plane _plane = new Plane(Vector3.up, 0f);
         private bool _outside;
+        private IObjectFactoryService _objectFactoryService;
+
+        public void Initialize(IObjectFactoryService objectFactoryService)
+        {
+            _objectFactoryService = objectFactoryService;
+        }
 
         void Awake()
         {
             _pawn = GetComponent<Pawn>();
         }
-
 
         void OnMouseDown()
         {
@@ -39,13 +43,11 @@ namespace App.Logic
             }
 
             _drag = false;
+            _pawn.SetDeleteTint(Settings.DeleteMaterial, false);
             if (_outside)
             {
-                Destroy(gameObject); // удалить, если отпустили вне доски
+                _objectFactoryService.DestroyObject(_pawn);
             }
-
-            _pawn.SetDeleteTint(Settings?.DeleteMaterial, false);
-
         }
 
 
@@ -64,21 +66,15 @@ namespace App.Logic
 
                 bool inside = IsInsideBoard(pos);
                 _outside = !inside;
-                _pawn.SetDeleteTint(Settings?.DeleteMaterial, _outside);
+                _pawn.SetDeleteTint(Settings.DeleteMaterial, _outside);
             }
         }
 
 
         bool IsInsideBoard(Vector3 pos)
         {
-            if (Board)
-            {
-                return Board.IsInsideBoard(pos);
-            }
-            
             int n = Mathf.Max(1, Settings.CheckerboardSize);
             float half = n * Settings.CellSize * 0.5f;
-            
             return (pos.x >= -half && pos.x <= half && pos.z >= -half && pos.z <= half);
         }
     }

@@ -69,6 +69,7 @@ namespace App.Logic
 
         void TryConnect(PawnConnector a, PawnConnector b)
         {
+            Debug.LogError("!!! try to connect");
             if (a == null || b == null) return;
             if (a == b) return; // один и тот же
             if (a.Owner == b.Owner) return; // нельзя соединять коннекторы одной фигуры

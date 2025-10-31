@@ -1,9 +1,9 @@
-﻿using UnityEngine;
-using UnityEngine.Serialization;
+﻿using App.Infrastructure.Objects;
+using UnityEngine;
 
 namespace App.Logic
 {
-    public class Pawn : MonoBehaviour
+    public class Pawn : ObjectBehaviour
     {
         [Header("Refs")] public Renderer BodyRenderer; // параллелепипед
         public Renderer[] ConnectorRenderers; // 4 шара по углам верхней грани

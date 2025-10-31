@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 using App.Infrastructure.Objects;
-
+using Cysharp.Threading.Tasks;
 using UnityEngine;
 
 namespace App.Infrastructure.Factory
@@ -13,7 +13,7 @@ namespace App.Infrastructure.Factory
         private readonly Dictionary<IObjectBehaviour, IObjectFactory> _objects =
             new Dictionary<IObjectBehaviour, IObjectFactory>();
 
-        public void AddFactory(int uid, IObjectFactory factory)
+        protected void AddFactory(int uid, IObjectFactory factory)
         {
             _factories[uid] = factory;
         }
@@ -23,7 +23,7 @@ namespace App.Infrastructure.Factory
             return _factories.ContainsKey(uid);
         }
 
-        public void CreateObject(int uid, bool selfHandledDestroy, Action<IObjectBehaviour> completeCallBack)
+        protected void CreateObject(int uid, bool selfHandledDestroy, Action<IObjectBehaviour> completeCallBack)
         {
             if (_factories.TryGetValue(uid, out var factory))
             {

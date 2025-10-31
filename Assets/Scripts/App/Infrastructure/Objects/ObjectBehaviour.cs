@@ -4,24 +4,19 @@ namespace App.Infrastructure.Objects
 {
     public class ObjectBehaviour : MonoBehaviour, IObjectBehaviour
     {
-        public void OnPoolOut()
+        public virtual void OnPoolOut()
         {
         }
 
-        public void OnPoolIn()
+        public virtual void OnPoolIn()
         {
         }
 
-        public void Init()
-        {
-
-        }
-
-        public void Create()
+        public virtual void Create()
         {
         }
 
-        public void Destroy()
+        public virtual void Destroy()
         {
 
         }

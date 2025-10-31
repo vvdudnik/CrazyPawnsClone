@@ -4,7 +4,7 @@ namespace App.Infrastructure.Objects
 {
     public interface IObjectBehaviour : IPoolable
     {
-        void Init();
+        // void Init();
         void Create();
         void Destroy();
     }
