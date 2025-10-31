@@ -16,7 +16,6 @@ namespace App.Infrastructure
         public void Construct(MainApplication app)
         {
             _instance = app;
-            Debug.LogError("constract instance");
         }
     }
 }

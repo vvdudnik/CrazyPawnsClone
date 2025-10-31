@@ -16,7 +16,6 @@ namespace App.Infrastructure.DI
         public override void InstallBindings()
         {
             RegisterStateMachine();
-            Debug.LogError("init state machine");
             RegisterMainApplication();
             RegisterCurtain(); // TODO Delete later
             RegisterServices();
