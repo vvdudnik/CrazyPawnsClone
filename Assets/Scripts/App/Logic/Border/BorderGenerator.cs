@@ -8,6 +8,7 @@ namespace App.Logic
     {
         public CrazyPawnSettings Settings;
         public MeshRenderer BoardRenderer; // Квад с материалом Unlit/Color или Standard
+
         void OnValidate()
         {
             UpdateBoard();
@@ -27,16 +28,18 @@ namespace App.Logic
             int n = Mathf.Max(1, Settings.CheckerboardSize);
             float s = Settings.CellSize;
             float size = n * s;
-            transform.localScale = new Vector3(size, 1f, size);
+            transform.localScale = new Vector3(size, size, 1f);
 
 
             var tex = new Texture2D(n, n, TextureFormat.RGBA32, false);
             tex.filterMode = FilterMode.Point;
             for (int y = 0; y < n; y++)
-            for (int x = 0; x < n; x++)
             {
-                bool black = (x + y) % 2 == 0;
-                tex.SetPixel(x, y, black ? Settings.BlackCellColor : Settings.WhiteCellColor);
+                for (int x = 0; x < n; x++)
+                {
+                    bool isDark = (x + y) % 2 == 0;
+                    tex.SetPixel(x, y, isDark ? Settings.BlackCellColor : Settings.WhiteCellColor);
+                }
             }
 
             tex.Apply();
