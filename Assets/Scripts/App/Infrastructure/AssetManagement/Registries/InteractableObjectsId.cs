@@ -6,6 +6,7 @@ namespace App.Infrastructure.AssetManagement.Registries
     public enum InteractableObjectsId
     {
         Pawn = 1,
+        Connection = 2
 
     }
 }

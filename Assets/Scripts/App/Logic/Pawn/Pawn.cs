@@ -1,26 +1,37 @@
 ﻿using App.Infrastructure.Objects;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 namespace App.Logic
 {
     public class Pawn : ObjectBehaviour
     {
-        [Header("Refs")] public Renderer BodyRenderer; // параллелепипед
-        public Renderer[] ConnectorRenderers; // 4 шара по углам верхней грани
+        [Header("Refs")] 
+        public Renderer BodyRenderer; // параллелепипед
+        public PawnConnector[] PawnConnectors; // 4 шара по углам верхней грани
 
 
+        [HideInInspector] public Renderer[] _connectorRenderers;
         [HideInInspector] public Material[] _bodyMaterials;
-        [HideInInspector] public Material[] _connectorMats;
+        [HideInInspector] public Material[] _connectorMaterials;
 
 
         void Awake()
         {
-            if (BodyRenderer) _bodyMaterials = BodyRenderer.sharedMaterials;
-            if (ConnectorRenderers != null)
+            if (BodyRenderer)
             {
-                _connectorMats = new Material[ConnectorRenderers.Length];
-                for (int i = 0; i < ConnectorRenderers.Length; i++)
-                    _connectorMats[i] = ConnectorRenderers[i].sharedMaterial;
+                _bodyMaterials = BodyRenderer.sharedMaterials;
+            }
+            
+            if (PawnConnectors != null)
+            {
+                _connectorMaterials = new Material[PawnConnectors.Length];
+                _connectorRenderers = new Renderer[PawnConnectors.Length];
+                for (int i = 0; i < PawnConnectors.Length; i++)
+                {
+                    _connectorRenderers[i] = PawnConnectors[i].GetComponent<Renderer>();
+                    _connectorMaterials[i] = _connectorRenderers[i].sharedMaterial;
+                }
             }
         }
 
@@ -33,9 +44,9 @@ namespace App.Logic
             }
             
             BodyRenderer.sharedMaterial = SelectColour(deleteMat, enable);
-            if (ConnectorRenderers != null)
+            if (PawnConnectors != null)
             {
-                foreach (var connectorRenderer in ConnectorRenderers)
+                foreach (var connectorRenderer in _connectorRenderers)
                 {
                     if (connectorRenderer)
                     {

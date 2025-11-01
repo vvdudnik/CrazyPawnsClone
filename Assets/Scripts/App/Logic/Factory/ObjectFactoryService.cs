@@ -29,7 +29,7 @@ namespace App.Levels.Factories
         void IObjectFactoryService.CreateInteractableObject(InteractableObjectsId resourceId,
             Action<IObjectBehaviour> completeCallBack)
         {
-            CreateObjectAsync((byte)ResourceType.InteractableObject, (short)resourceId,
+            CreateObject((byte)ResourceType.InteractableObject, (short)resourceId,
                 false, completeCallBack);
         }
 
@@ -45,7 +45,7 @@ namespace App.Levels.Factories
             AddFactory(specification.Uid, newFactory);
         }
         
-        private void CreateObjectAsync(byte resourceType, short resourceId, bool selfHandledDestroy,
+        private void CreateObject(byte resourceType, short resourceId, bool selfHandledDestroy,
             Action<IObjectBehaviour> completeCallBack)
         {
             var uid = ResourceUtil.GetUid(resourceType, resourceId);

@@ -13,10 +13,12 @@ namespace App.Logic
         private Plane _plane = new Plane(Vector3.up, 0f);
         private bool _outside;
         private IObjectFactoryService _objectFactoryService;
+        private ConnectionManager _connectionManager;
 
-        public void Initialize(IObjectFactoryService objectFactoryService)
+        public void Initialize(IObjectFactoryService objectFactoryService, ConnectionManager connectionManager)
         {
             _objectFactoryService = objectFactoryService;
+            _connectionManager = connectionManager;
         }
 
         void Awake()
@@ -46,6 +48,11 @@ namespace App.Logic
             _pawn.SetDeleteTint(Settings.DeleteMaterial, false);
             if (_outside)
             {
+                var lines = _connectionManager.GetConnectionLines(_pawn);
+                foreach (var line in lines)
+                {
+                    _connectionManager.DestroyConnectionLine(line);
+                }
                 _objectFactoryService.DestroyObject(_pawn);
             }
         }

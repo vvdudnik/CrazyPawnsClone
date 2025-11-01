@@ -1,6 +1,9 @@
 ﻿using System.Collections.Generic;
+using App.Infrastructure.AssetManagement.Registries;
+using App.Levels.Factories;
 using CrazyPawn;
 using UnityEngine;
+using Zenject;
 
 namespace App.Logic
 {
@@ -11,7 +14,15 @@ namespace App.Logic
         public LayerMask connectorMask = ~0;
         private PawnConnector _pending;
         private readonly List<PawnConnector> _connectors = new();
+        private readonly List<ConnectionLine> _connectionLines = new();
+        private IObjectFactoryService _objectFactoryService;
 
+        [Inject]
+        public void Construct(IObjectFactoryService objectFactoryService)
+        {
+            _objectFactoryService = objectFactoryService;
+        }
+        
         public void Register(PawnConnector connector)
         {
             if (!_connectors.Contains(connector))
@@ -89,9 +100,43 @@ namespace App.Logic
                 return;
             }
 
-            var go = new GameObject("ConnectionLine");
-            var line = go.AddComponent<ConnectionLine>();
-            line.Initialize(beginConnector.transform, endConnector.transform, Settings.LineWidth, LineMaterial);
+            CreateConnectionLine(beginConnector, endConnector);
+        }
+
+        private void CreateConnectionLine(PawnConnector beginConnector, PawnConnector endConnector)
+        {
+            _objectFactoryService.CreateInteractableObject(InteractableObjectsId.Connection, behaviour =>
+            {
+                if (behaviour is ConnectionLine connectionLine)
+                {
+                    connectionLine.Initialize(this, beginConnector, endConnector, Settings.LineWidth, LineMaterial);
+                    _connectionLines.Add(connectionLine);
+                }
+                else
+                {
+                    Debug.LogError($"connection manager :: wrong behaviour type {behaviour}");
+                }
+            });
+        }
+
+        public void DestroyConnectionLine(ConnectionLine connectionLine)
+        {
+            _connectionLines.Remove(connectionLine);
+            _objectFactoryService.DestroyObject(connectionLine);
+        }
+
+        public List<ConnectionLine> GetConnectionLines(Pawn pawn)
+        {
+            var connectionLines = new List<ConnectionLine>();
+            foreach (var connectionLine in _connectionLines)
+            {
+                if (connectionLine.IsConnectedTo(pawn))
+                {
+                    connectionLines.Add(connectionLine);
+                }
+            }
+
+            return connectionLines;
         }
 
         void SetConnectorsHighlight(bool turnOnColour, Pawn exceptOfOwner)
@@ -120,10 +165,10 @@ namespace App.Logic
                 }
                 else
                 {
-                    int idx = System.Array.IndexOf(connector.Owner.ConnectorRenderers, connectorRenderer);
-                    if (idx >= 0 && idx < connector.Owner._connectorMats.Length)
+                    int idx = System.Array.IndexOf(connector.Owner.PawnConnectors, connectorRenderer);
+                    if (idx >= 0 && idx < connector.Owner._connectorMaterials.Length)
                     {
-                        connectorRenderer.sharedMaterial = connector.Owner._connectorMats[idx];
+                        connectorRenderer.sharedMaterial = connector.Owner._connectorMaterials[idx];
                     }
                 }
             }

@@ -32,12 +32,12 @@ namespace App.Logic
                     if (behaviour is Pawn pawnBehaviour)
                     {
                         pawnBehaviour.transform.position = new Vector3(p.x, 0f, p.y);
-                        var drag = pawnBehaviour.GetComponent<DraggablePawn>();
+                        var draggablePawn = pawnBehaviour.GetComponent<DraggablePawn>();
                         var connectors = pawnBehaviour.GetComponentsInChildren<PawnConnector>();
-                        if (drag)
+                        if (draggablePawn)
                         {
-                            drag.Initialize(_objectFactoryService);
-                            drag.Settings = Settings;
+                            draggablePawn.Initialize(_objectFactoryService, _connectionManager);
+                            draggablePawn.Settings = Settings;
                         }
 
                         foreach (var pawnConnector in connectors)

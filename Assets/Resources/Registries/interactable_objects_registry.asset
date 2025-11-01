@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: interactable_objects_registry
   m_EditorClassIdentifier: 
   _items:
-    _keys: 01000000
+    _keys: 0100000002000000
     _values:
     - {fileID: 4336407271673045507, guid: 2c0325599477842329501387d1984e5b, type: 3}
+    - {fileID: 603149484384456761, guid: cbc221e9918e81f47b6a66aad11b6f79, type: 3}

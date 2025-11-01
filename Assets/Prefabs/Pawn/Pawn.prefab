@@ -201,13 +201,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   BodyRenderer: {fileID: 8039290623323058629}
-  ConnectorRenderers:
-  - {fileID: 3822121263811634697}
-  - {fileID: 2667045952127566873}
-  - {fileID: 5554702584534788149}
-  - {fileID: 5589964279256305542}
+  PawnConnectors:
+  - {fileID: 7145493134921878817}
+  - {fileID: 6441100271114106796}
+  - {fileID: 6541880367171815477}
+  - {fileID: 6509186086808214131}
+  _connectorRenderers: []
   _bodyMaterials: []
-  _connectorMats: []
+  _connectorMaterials: []
 --- !u!114 &6513539334175776977
 MonoBehaviour:
   m_ObjectHideFlags: 0
