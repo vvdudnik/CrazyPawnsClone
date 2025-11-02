@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using System;
+using UnityEngine;
 
 namespace App.Logic
 {
@@ -6,19 +7,29 @@ namespace App.Logic
     {
         public Pawn Owner;
         public ConnectionManager Manager;
+        private Material _initialMaterial;
+        private MeshRenderer _meshRenderer;
 
 
+        private void Awake()
+        {
+            _meshRenderer = GetComponent<MeshRenderer>();
+            _initialMaterial = _meshRenderer.sharedMaterial;
+        }
+
+        public void ResetMaterial()
+        {
+            _meshRenderer.sharedMaterial = _initialMaterial;
+        }
+
+        public void SetMaterial(Material material)
+        {
+            _meshRenderer.sharedMaterial = material;
+        }
         void OnMouseDown()
         {
-            Debug.LogError($"!!! OnMouseDown {this.GetHashCode()}");
-            Manager?.BeginOrCompleteConnection(this);
-        }
-
-
-        void OnMouseDrag()
-        {
-            Manager?.DragFrom(this);
+            Manager?.OnMouseDownHandler(this);
         }
         
-    }    
+    }
 }

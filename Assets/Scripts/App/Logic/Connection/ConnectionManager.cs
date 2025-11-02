@@ -22,7 +22,7 @@ namespace App.Logic
         {
             _objectFactoryService = objectFactoryService;
         }
-        
+
         public void Register(PawnConnector connector)
         {
             if (!_connectors.Contains(connector))
@@ -44,14 +44,15 @@ namespace App.Logic
                 var target = RaycastConnectorUnderMouse();
                 if (target && target != _pending)
                 {
-                    TryConnect(_pending, target);
+                    if (TryConnect(_pending, target))
+                    {
+                        ClearPending();
+                    }
                 }
-
-                ClearPending(); //!!!
             }
         }
 
-        public void BeginOrCompleteConnection(PawnConnector c)
+        public void OnMouseDownHandler(PawnConnector c)
         {
             if (_pending == null)
             {
@@ -60,18 +61,8 @@ namespace App.Logic
             }
             else
             {
-                Debug.LogError("!!! Try");
                 TryConnect(_pending, c);
                 ClearPending();
-            }
-        }
-
-        public void DragFrom(PawnConnector c)
-        {
-            if (_pending == null)
-            {
-                _pending = c;
-                SetConnectorsHighlight(true, c.Owner);
             }
         }
 
@@ -79,28 +70,31 @@ namespace App.Logic
         {
             var ray = Camera.main.ScreenPointToRay(Input.mousePosition);
             if (Physics.Raycast(ray, out var hit, 1000f, connectorMask))
+            {
                 return hit.collider.GetComponent<PawnConnector>();
+            }
             return null;
         }
 
-        void TryConnect(PawnConnector beginConnector, PawnConnector endConnector)
+        bool TryConnect(PawnConnector beginConnector, PawnConnector endConnector)
         {
             if (beginConnector == null || endConnector == null)
             {
-                return;
+                return false;
             }
 
             if (beginConnector == endConnector)
             {
-                return;
+                return false;
             }
 
             if (beginConnector.Owner == endConnector.Owner)
             {
-                return;
+                return false;
             }
 
             CreateConnectionLine(beginConnector, endConnector);
+            return true;
         }
 
         private void CreateConnectionLine(PawnConnector beginConnector, PawnConnector endConnector)
@@ -161,23 +155,18 @@ namespace App.Logic
 
                 if (turnOnColour)
                 {
-                    connectorRenderer.sharedMaterial = Settings.ActiveConnectorMaterial;
+                    connector.SetMaterial(Settings.ActiveConnectorMaterial);
                 }
                 else
                 {
-                    int idx = System.Array.IndexOf(connector.Owner.PawnConnectors, connectorRenderer);
-                    if (idx >= 0 && idx < connector.Owner._connectorMaterials.Length)
-                    {
-                        connectorRenderer.sharedMaterial = connector.Owner._connectorMaterials[idx];
-                    }
+                    connector.ResetMaterial();
                 }
             }
         }
 
         void ClearPending()
         {
-            Debug.LogError("!!! clear");
-            SetConnectorsHighlight(false, _pending ? _pending.Owner : null);
+            SetConnectorsHighlight(false, null);
             _pending = null;
         }
     }
