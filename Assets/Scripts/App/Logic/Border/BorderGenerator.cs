@@ -7,7 +7,7 @@ namespace App.Logic
     public class BoardGenerator : MonoBehaviour
     {
         public CrazyPawnSettings Settings;
-        public MeshRenderer BoardRenderer; // Квад с материалом Unlit/Color или Standard
+        public MeshRenderer BoardRenderer;
 
         void OnValidate()
         {

@@ -59,10 +59,7 @@ namespace App.Infrastructure.DI
 
         private void RegisterServices()
         {
-            // Container.Bind<IConfigService>().To<ConfigService>().AsSingle();
             Container.Bind<IAssetProvider>().To<AssetProvider>().AsSingle();
-            // Container.Bind<IConfigRegisterService>().To<ConfigRegistrationService>().AsSingle();
-            // Container.Bind<ILocalizationService>().To<LocalizationService>().AsSingle();
             Container.Bind<IUIFactory>().To<UIFactory>().AsSingle();
         }
 
