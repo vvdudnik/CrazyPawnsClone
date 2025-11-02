@@ -122,6 +122,10 @@ namespace App.Logic
             float scroll = Input.mouseScrollDelta.y;
             if (Mathf.Abs(scroll) > 0.0001f)
             {
+                if (!IsMouseOverField())
+                {
+                    return;
+                }
                 var r = _camera.ScreenPointToRay(Input.mousePosition);
                 var dir = r.direction.normalized;
 
@@ -132,6 +136,15 @@ namespace App.Logic
                 _panTarget = desired;
                 _panVelocity = Vector3.zero;
             }
+        }
+        private bool IsMouseOverField()
+        {
+            var ray = _camera.ScreenPointToRay(Input.mousePosition);
+            if (Physics.Raycast(ray, out var hit, 2000f))
+            {
+                return ((1 << hit.collider.gameObject.layer) & fieldMask.value) != 0;
+            }
+            return false;
         }
 
         private bool TryGetFieldHit(out Vector3 point)
